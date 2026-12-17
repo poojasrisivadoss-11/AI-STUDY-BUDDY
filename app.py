@@ -5,10 +5,19 @@ from google import genai
 from pypdf import PdfReader
 from io import BytesIO
 
+
 # Load API key
 load_dotenv()
-API_KEY = os.getenv("GEMINI_API_KEY")
 
+API_KEY = st.secrets.get(
+    "GEMINI_API_KEY",
+    os.getenv("GEMINI_API_KEY", "")
+)
+
+if API_KEY:
+    client = genai.Client(api_key=API_KEY)
+else:
+    client = None
 # Page configuration
 st.set_page_config(
     page_title="AI Study Buddy",
